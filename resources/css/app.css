@@ -1,0 +1,378 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer components {
+    .hema-page-bg {
+        background-color: #020617;
+        background-image: linear-gradient(
+            135deg,
+            rgba(127, 29, 29, 0.55) 0%,
+            rgba(15, 23, 42, 0.75) 42%,
+            rgba(2, 6, 23, 0.92) 100%
+        );
+    }
+
+    .hema-admin-bg {
+        background-color: #020617;
+        background-image: linear-gradient(
+            160deg,
+            rgba(153, 27, 27, 0.45) 0%,
+            rgba(15, 23, 42, 0.55) 38%,
+            rgba(2, 6, 23, 0.94) 100%
+        );
+    }
+
+    .glass-panel {
+        border-radius: 1.25rem;
+        border: 1px solid rgb(255 255 255 / 0.12);
+        background: linear-gradient(145deg, rgb(255 255 255 / 0.08), rgb(15 23 42 / 0.35));
+        box-shadow: 0 25px 80px rgb(0 0 0 / 0.45);
+        backdrop-filter: blur(18px);
+    }
+
+    .glass-card {
+        border-radius: 1rem;
+        border: 1px solid rgb(255 255 255 / 0.08);
+        background: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(15 23 42 / 0.25));
+        backdrop-filter: blur(14px);
+    }
+
+    .input-dark {
+        width: 100%;
+        border-radius: 0.75rem;
+        border: 1px solid rgb(255 255 255 / 0.12);
+        background: rgb(2 6 23 / 0.45);
+        padding: 0.65rem 0.85rem;
+        font-size: 0.875rem;
+        color: rgb(241 245 249);
+    }
+
+    .input-dark:focus {
+        outline: 2px solid rgb(248 113 113 / 0.45);
+        outline-offset: 0;
+    }
+
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 0.75rem;
+        background: linear-gradient(90deg, rgb(220 38 38), rgb(127 29 29));
+        padding: 0.65rem 1.25rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: white;
+        box-shadow: 0 10px 40px rgb(127 29 29 / 0.35);
+    }
+
+    .btn-primary:hover {
+        filter: brightness(1.05);
+    }
+
+    .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.75rem;
+        border: 1px solid rgb(255 255 255 / 0.15);
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        color: rgb(226 232 240);
+        background: rgb(255 255 255 / 0.04);
+    }
+
+    /* Top navigation — donor & admin (glass + linear tint) */
+    .hema-app-topnav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        width: 100%;
+        border-bottom: 1px solid rgb(255 255 255 / 0.1);
+        background: linear-gradient(
+            90deg,
+            rgb(15 23 42 / 0.82) 0%,
+            rgb(88 28 28 / 0.42) 50%,
+            rgb(15 23 42 / 0.82) 100%
+        );
+        backdrop-filter: blur(18px);
+        box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
+    }
+
+    .hema-nav-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        border-radius: 9999px;
+        padding: 0.45rem 0.85rem;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: rgb(226 232 240 / 0.88);
+        white-space: nowrap;
+        transition:
+            background 0.15s ease,
+            color 0.15s ease,
+            border-color 0.15s ease;
+    }
+
+    .hema-nav-link:hover {
+        background: rgb(255 255 255 / 0.08);
+        color: rgb(255 255 255);
+    }
+
+    .hema-nav-link--active {
+        background: linear-gradient(135deg, rgb(185 28 28 / 0.55), rgb(127 29 29 / 0.35));
+        color: rgb(255 255 255);
+        border: 1px solid rgb(248 113 113 / 0.35);
+    }
+
+    .hema-nav-link--logout {
+        color: rgb(252 165 165);
+    }
+
+    .hema-nav-link--logout:hover {
+        color: rgb(254 202 202);
+        background: rgb(127 29 29 / 0.25);
+    }
+
+    /* Full-width segmented rail — equal columns, zero gap, centered labels (Figma) */
+    .hema-nav-bar {
+        display: flex;
+        width: 100%;
+        min-height: 3.25rem;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    @media (min-width: 640px) {
+        .hema-nav-bar {
+            flex-direction: row;
+        }
+    }
+
+    .hema-nav-brand {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        gap: 0.625rem;
+        padding: 0.55rem 1rem;
+        border-bottom: 1px solid rgb(255 255 255 / 0.12);
+    }
+
+    @media (min-width: 640px) {
+        .hema-nav-brand {
+            justify-content: flex-start;
+            border-bottom: none;
+            border-right: 1px solid rgb(255 255 255 / 0.12);
+        }
+    }
+
+    .hema-nav-rail {
+        display: flex;
+        width: 100%;
+        flex: 1 1 auto;
+        min-width: 0;
+        align-items: stretch;
+        gap: 0;
+        overflow: hidden;
+    }
+
+    .hema-nav-rail > *:not(:last-child) {
+        border-right: 1px solid rgb(255 255 255 / 0.12);
+    }
+
+    .hema-nav-rail > a,
+    .hema-nav-rail > form {
+        flex: 1 1 0%;
+        min-width: 0;
+        display: flex;
+        margin: 0;
+        align-items: stretch;
+    }
+
+    .hema-nav-rail > form button.hema-nav-link--cell {
+        flex: 1 1 auto;
+        width: 100%;
+        min-height: 100%;
+        appearance: none;
+        -webkit-appearance: none;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font: inherit;
+    }
+
+    .hema-nav-link.hema-nav-link--cell {
+        display: flex;
+        flex: 1 1 auto;
+        width: 100%;
+        min-height: 100%;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        border-radius: 0;
+        padding: 0.65rem 0.25rem;
+        gap: 0.35rem;
+        white-space: nowrap;
+    }
+
+    .hema-nav-link.hema-nav-link--cell > span {
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .hema-nav-rail--user,
+    .hema-nav-rail--auth {
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: thin;
+    }
+
+    .hema-nav-rail--auth > a,
+    .hema-nav-rail--auth > form {
+        flex: 0 0 auto;
+        min-width: 5.5rem;
+    }
+
+    .hema-nav-rail--user > a,
+    .hema-nav-rail--user > form {
+        flex: 0 0 auto;
+        min-width: 4.25rem;
+    }
+
+    @media (max-width: 639px) {
+        .hema-nav-rail--admin .hema-nav-link.hema-nav-link--cell svg,
+        .hema-nav-rail--user .hema-nav-link.hema-nav-link--cell svg {
+            display: none;
+        }
+
+        .hema-nav-link.hema-nav-link--cell {
+            font-size: 0.68rem;
+            padding: 0.55rem 0.15rem;
+            gap: 0.2rem;
+        }
+    }
+
+    .hema-nav-link.hema-nav-link--cell.hema-nav-link--active {
+        border: none;
+        box-shadow: inset 0 -3px 0 rgb(248 113 113 / 0.9);
+        background: linear-gradient(180deg, rgb(127 29 29 / 0.35), rgb(15 23 42 / 0.2));
+    }
+
+    .hema-nav-link.hema-nav-link--cell.hema-nav-link--stacked > span {
+        overflow: visible;
+        text-overflow: clip;
+    }
+
+    .hema-nav-link.hema-nav-link--cell.hema-nav-link--stacked {
+        flex-direction: column;
+        gap: 0.2rem;
+        padding-top: 0.45rem;
+        padding-bottom: 0.45rem;
+    }
+
+    .hema-nav-link.hema-nav-link--cell.hema-nav-link--stacked span {
+        max-width: 100%;
+        white-space: normal;
+        line-height: 1.15;
+        font-size: 0.65rem;
+        font-weight: 600;
+    }
+
+    @media (min-width: 640px) {
+        .hema-nav-link.hema-nav-link--cell.hema-nav-link--stacked span {
+            font-size: 0.72rem;
+        }
+    }
+
+    a.hema-nav-link.hema-nav-link--cell:not(.hema-nav-link--active):hover,
+    button.hema-nav-link.hema-nav-link--cell:not(.hema-nav-link--active):hover {
+        background: rgb(255 255 255 / 0.08);
+        color: rgb(255 255 255);
+    }
+
+    /* Auth cards — light inputs + maroon CTA (Figma-style) */
+    .glass-panel-auth {
+        border-radius: 1.25rem;
+        border: 1px solid rgb(255 255 255 / 0.18);
+        background: linear-gradient(165deg, rgb(255 255 255 / 0.14) 0%, rgb(30 27 46 / 0.45) 45%, rgb(15 23 42 / 0.55) 100%);
+        box-shadow: 0 28px 90px rgb(0 0 0 / 0.5);
+        backdrop-filter: blur(22px);
+    }
+
+    .input-light {
+        width: 100%;
+        border-radius: 0.65rem;
+        border: 1px solid rgb(15 23 42 / 0.12);
+        background: #f8fafc;
+        padding: 0.65rem 0.85rem;
+        font-size: 0.875rem;
+        color: #0f172a;
+    }
+
+    .input-light::placeholder {
+        color: #64748b;
+    }
+
+    .input-light:focus {
+        outline: 2px solid rgb(220 38 38 / 0.45);
+        outline-offset: 0;
+    }
+
+    .btn-auth-red {
+        display: inline-flex;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.65rem;
+        border: none;
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #ffffff;
+        background: #dc2626;
+        box-shadow: 0 4px 20px rgb(220 38 38 / 0.4);
+        transition: background 0.15s ease;
+    }
+
+    .btn-auth-red:hover {
+        background: #ef4444;
+        color: #ffffff;
+    }
+
+    /* Legacy class names map to same red button */
+    .btn-maroon,
+    .btn-portal-switch {
+        display: inline-flex;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.65rem;
+        border: none;
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #ffffff;
+        background: #dc2626;
+        box-shadow: 0 4px 20px rgb(220 38 38 / 0.4);
+        transition: background 0.15s ease;
+        text-decoration: none;
+    }
+
+    .btn-maroon:hover,
+    .btn-portal-switch:hover {
+        background: #ef4444;
+        color: #ffffff;
+    }
+}
